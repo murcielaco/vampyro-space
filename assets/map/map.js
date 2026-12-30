@@ -54,7 +54,7 @@ export function mountMap(el,opt={}){
  IN.addEventListener('pointermove',e=>{[hx,hy]=ndc(e);hov=true;if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);if(pinch0&&pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zt=Math.min(1,Math.max(ZMIN,z0*pinch0/d));moved=true;return}if(drag&&pts.size<2){const dx=e.clientX-drag.x;if(Math.abs(dx)>4)moved=true;const st=dx/el.clientWidth*3.2;yaw-=st;vel=-st;drag.x=e.clientX}});
  IN.addEventListener('dragstart',e=>e.preventDefault());el.querySelectorAll('a,img').forEach(a=>a.setAttribute('draggable','false'));const lk=el.closest('a');if(lk){lk.setAttribute('draggable','false');lk.addEventListener('dragstart',e=>e.preventDefault())}
  IN.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.pointerType==='mouse')e.preventDefault();pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zt}drag={x:e.clientX};moved=pts.size>1;[hx,hy]=ndc(e);hov=true;try{el.setPointerCapture(e.pointerId)}catch(_){}});
- IN.addEventListener('wheel',e=>{const nz=Math.min(1,Math.max(ZMIN,zt*Math.exp(e.deltaY*.0012)));if(nz===zt)return;e.preventDefault();zt=nz},{passive:false});
+ 
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(pts.size)return;drag=null;if(e.pointerType!=='mouse')hov=false};IN.addEventListener('pointerup',up);IN.addEventListener('pointercancel',up);
  IN.addEventListener('pointerleave',()=>{if(!drag)hov=false});
  IN.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
