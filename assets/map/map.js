@@ -22,8 +22,8 @@ export function mountMap(el,opt={}){
  function hook(m){m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
   sh.vertexShader='uniform vec2 uM;uniform float uA;uniform float uOn;varying float vK;\n'+sh.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
   {vec2 nd=gl_Position.xy/gl_Position.w;vec2 d=(nd-uM)*vec2(uA,1.);float r=length(d);float k=exp(-r*r/.02)*uOn*.75;vK=k;
-   gl_Position.xy-=d/vec2(uA,1.)*k*.35*gl_Position.w;}`);
-  if(sh.vertexShader.includes('gl_PointSize'))sh.vertexShader=sh.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\n gl_PointSize*=1.+vK*.5;');
+   }`);
+  if(sh.vertexShader.includes('gl_PointSize'))sh.vertexShader=sh.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\n ');
   sh.fragmentShader='varying float vK;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.a=min(1.,mix(diffuseColor.a,1.,vK*.85));')};return m}
  const lineM=o=>hook(new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:o,fog:true}));
  const ptM=(s,o)=>hook(new THREE.PointsMaterial({color:INK,size:s,sizeAttenuation:false,transparent:true,opacity:o,fog:true}));
