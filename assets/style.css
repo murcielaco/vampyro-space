@@ -224,7 +224,7 @@ html.lock{overflow:hidden}
 .drawer input[type=email][aria-invalid=true]{border-color:#b3261e}
 
 /* virtual experience (home) */
-.vx{position:relative;margin:clamp(4px,1vw,16px) 0 0;background:var(--paper)}
+.vx{position:relative;margin:clamp(4px,1vw,16px) 0 clamp(40px,6vw,90px);background:var(--paper)}
 .vx .vxm{display:block;aspect-ratio:12/5;background:var(--paper);overflow:hidden}
 .vx video{display:block;width:100%;height:100%;object-fit:cover;opacity:.5}
 .vmap{position:absolute;inset:0;display:block}
