@@ -256,3 +256,5 @@ html.lock{overflow:hidden}
 @media (max-width:700px){.vmap-bl .vmap-mute{display:none}}
 .vmap-tag{background:none!important;color:var(--ink)!important;padding:0!important}
 .vmap-tag::before{content:"[";margin-right:.45em}.vmap-tag::after{content:"]";margin-left:.45em}
+.vmap-pin b{display:none}
+.vmap-pin span{left:0;top:-8px;transform:translateX(-50%)}
