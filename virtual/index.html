@@ -72,7 +72,9 @@ var STREAM_URL = "https://share.streampixel.io/6b344ce1d53b07f99cbe12cf";
   var st=document.getElementById('stage'),go=document.getElementById('go'),fs=document.getElementById('fs'),bg=document.getElementById('bg');
   
   function full(){var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){try{var p=f.call(el);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
+  var MOB=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   go.addEventListener('click',function(){
+    if(MOB){location.href=STREAM_URL;return}
     if(st.classList.contains('on'))return;
     var f=document.createElement('iframe');
     f.className='play';f.src=STREAM_URL;f.title='VAMPYRO.SPACE';
@@ -85,6 +87,6 @@ var STREAM_URL = "https://share.streampixel.io/6b344ce1d53b07f99cbe12cf";
   fs.addEventListener('click',full);
 })();
 </script>
-<script type="module">import {mountMap} from '/assets/map/map.js?v=1';mountMap(document.getElementById('bg'),{hud:false});</script>
+<script type="module">import {mountMap} from '/assets/map/map.js?v=2';mountMap(document.getElementById('bg'),{hud:false});</script>
 </body>
 </html>

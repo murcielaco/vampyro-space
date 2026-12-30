@@ -47,21 +47,23 @@ export function mountMap(el,opt={}){
  const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,C));comp.addPass(new AfterimagePass(.86));comp.addPass(new OutputPass());
  function size(){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);comp.setSize(w,h);C.aspect=w/h;C.fov=(opt.fov||32)*Math.max(1,(1.6/C.aspect));C.updateProjectionMatrix()}
  new ResizeObserver(size).observe(el);size();
- let hov=false,hx=9,hy=9,drag=null,yaw=.6,vel=0,moved=false;
- cv.style.touchAction='pan-y';
+ const IN=el.closest('a')||el;
+ let hov=false,hx=9,hy=9,drag=null,yaw=.6,vel=0,moved=false,zoom=1,zt=1;const ZMIN=.68,pts=new Map();let pinch0=0,z0=1;
+ cv.style.touchAction='pan-y';el.style.touchAction='pan-y';
  const ndc=e=>{const b=el.getBoundingClientRect();return [((e.clientX-b.left)/b.width)*2-1,-((e.clientY-b.top)/b.height)*2+1]};
- el.addEventListener('pointermove',e=>{[hx,hy]=ndc(e);hov=true;if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>4)moved=true;const st=dx/el.clientWidth*3.2;yaw-=st;vel=-st;drag.x=e.clientX}});
- el.addEventListener('dragstart',e=>e.preventDefault());el.querySelectorAll('a,img').forEach(a=>a.setAttribute('draggable','false'));const lk=el.closest('a');if(lk){lk.setAttribute('draggable','false');lk.addEventListener('dragstart',e=>e.preventDefault())}
- el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.pointerType==='mouse')e.preventDefault();drag={x:e.clientX};moved=false;[hx,hy]=ndc(e);hov=true;try{el.setPointerCapture(e.pointerId)}catch(_){}});
- const up=e=>{drag=null;if(e.pointerType!=='mouse')hov=false};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
- el.addEventListener('pointerleave',()=>{if(!drag)hov=false});
- el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ IN.addEventListener('pointermove',e=>{[hx,hy]=ndc(e);hov=true;if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);if(pinch0&&pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zt=Math.min(1,Math.max(ZMIN,z0*pinch0/d));moved=true;return}if(drag&&pts.size<2){const dx=e.clientX-drag.x;if(Math.abs(dx)>4)moved=true;const st=dx/el.clientWidth*3.2;yaw-=st;vel=-st;drag.x=e.clientX}});
+ IN.addEventListener('dragstart',e=>e.preventDefault());el.querySelectorAll('a,img').forEach(a=>a.setAttribute('draggable','false'));const lk=el.closest('a');if(lk){lk.setAttribute('draggable','false');lk.addEventListener('dragstart',e=>e.preventDefault())}
+ IN.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.pointerType==='mouse')e.preventDefault();pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zt}drag={x:e.clientX};moved=pts.size>1;[hx,hy]=ndc(e);hov=true;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ IN.addEventListener('wheel',e=>{const nz=Math.min(1,Math.max(ZMIN,zt*Math.exp(e.deltaY*.0012)));if(nz===zt)return;e.preventDefault();zt=nz},{passive:false});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(pts.size)return;drag=null;if(e.pointerType!=='mouse')hov=false};IN.addEventListener('pointerup',up);IN.addEventListener('pointercancel',up);
+ IN.addEventListener('pointerleave',()=>{if(!drag)hov=false});
+ IN.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
  const alt=hud.querySelector('.vmap-br i'),v=new THREE.Vector3(),t0=performance.now();let vis=true;
  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(el);
  let last=performance.now();(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden){last=performance.now();return}const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
   if(!drag){yaw+=dt*.035+vel;vel*=.92}
   U.uOn.value+=((hov?1:0)-U.uOn.value)*.08;U.uM.value.x+=(hx-U.uM.value.x)*.25;U.uM.value.y+=(hy-U.uM.value.y)*.25;U.uA.value=C.aspect;
-  const a=yaw,r=50000;C.position.set(Math.sin(a)*r,30000,Math.cos(a)*r);C.lookAt(0,4000,0);
+  zoom+=(zt-zoom)*.12;const a=yaw,r=50000*zoom;C.position.set(Math.sin(a)*r,4000+26000*zoom,Math.cos(a)*r);C.lookAt(0,4000,0);
   pins.forEach(([p],k)=>{v.copy(p).add(world.position).project(C);const s=pinEl[k].style;s.left=((v.x+1)/2*100)+'%';s.top=((1-v.y)/2*100)+'%';s.opacity=v.z<1?1:0});
   alt.textContent=(C.position.y/100+2400).toFixed(1);comp.render()})();
 }
