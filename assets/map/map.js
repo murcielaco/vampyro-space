@@ -9,9 +9,9 @@ export function mountMap(el,opt={}){
  const cv=document.createElement('canvas');cv.className='vmap-c';el.prepend(cv);
  const hud=document.createElement('div');hud.className='vmap-hud';el.appendChild(hud);
  hud.innerHTML=`<div class="vmap-pin" data-p="0"><b></b><span class="vmap-tag">Capsule</span></div><div class="vmap-pin" data-p="1"><b></b><span class="vmap-tag">Platform</span></div>
- <div class="vmap-tl"><span class="vmap-tag">Sector 01 &mdash; Mars &mdash; 2190 AD</span><br><span class="vmap-mute">Lat 4.5895&deg; S &nbsp; Lon 137.4417&deg; E</span></div>
+ <div class="vmap-tl"><span class="vmap-tag">Sector 01 &mdash; Mars &mdash; 2190 AD</span></div>
  <div class="vmap-bl"><span class="vmap-bat"></span><br><span class="vmap-mute">Collection 01 &mdash; Footwear / Accessories</span></div>
-<div class="vmap-br vmap-mute">ALT <i>0</i> M</div>`;
+`;
  if(opt.hud===false)hud.classList.add('vmap-min');
  const mk=document.querySelector('.mark svg');if(mk){const c=mk.cloneNode(true);c.removeAttribute('aria-hidden');c.setAttribute('aria-label','VAMPYRO');hud.querySelector('.vmap-bat').appendChild(c)}
  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0xffffff,1);
@@ -58,12 +58,12 @@ export function mountMap(el,opt={}){
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(pts.size)return;drag=null;if(e.pointerType!=='mouse')hov=false};IN.addEventListener('pointerup',up);IN.addEventListener('pointercancel',up);
  IN.addEventListener('pointerleave',()=>{if(!drag)hov=false});
  IN.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
- const alt=hud.querySelector('.vmap-br i'),v=new THREE.Vector3(),t0=performance.now();let vis=true;
+ const v=new THREE.Vector3(),t0=performance.now();let vis=true;
  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(el);
  let last=performance.now();(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden){last=performance.now();return}const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
   if(!drag){yaw+=dt*.035+vel;vel*=.92}
   U.uOn.value+=((hov?1:0)-U.uOn.value)*.08;U.uM.value.x+=(hx-U.uM.value.x)*.25;U.uM.value.y+=(hy-U.uM.value.y)*.25;U.uA.value=C.aspect;
   zoom+=(zt-zoom)*.12;const a=yaw,r=50000*zoom;C.position.set(Math.sin(a)*r,4000+26000*zoom,Math.cos(a)*r);C.lookAt(0,4000,0);
   pins.forEach(([p],k)=>{v.copy(p).add(world.position).project(C);const s=pinEl[k].style;s.left=((v.x+1)/2*100)+'%';s.top=((1-v.y)/2*100)+'%';s.opacity=v.z<1?1:0});
-  alt.textContent=(C.position.y/100+2400).toFixed(1);comp.render()})();
+  comp.render()})();
 }
