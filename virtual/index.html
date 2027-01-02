@@ -64,26 +64,12 @@ html,body{height:100%;background:#fff;color:var(--ink);overflow:hidden}
   <div class="r"><button type="button" class="br" id="fs" hidden>Fullscreen</button><a class="br" href="/">Exit</a></div>
 </header>
 <script>
-/* ===== VAMPYRO.SPACE stream link: change only this line when the stream changes ===== */
-var STREAM_URL = "https://share.streampixel.io/6b344ce1d53b07f99cbe12cf";
-/* ==================================================================================== */
+/* ===== VAMPYRO.SPACE game link: change only this line when the game moves ===== */
+var GAME_URL = "https://virtual.vampyro.space/";
+/* ============================================================================== */
 (function(){
-  var st=document.getElementById('stage'),go=document.getElementById('go'),fs=document.getElementById('fs'),bg=document.getElementById('bg');
-  
-  function full(){var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){try{var p=f.call(el);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
-  var MOB=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  go.addEventListener('click',function(){
-    if(MOB){location.href=STREAM_URL;return}
-    if(st.classList.contains('on'))return;
-    var f=document.createElement('iframe');
-    f.className='play';f.src=STREAM_URL;f.title='VAMPYRO.SPACE';
-    f.allow='autoplay; fullscreen; microphone; camera; gamepad; clipboard-read; clipboard-write; xr-spatial-tracking';
-    f.setAttribute('allowfullscreen','');
-    st.appendChild(f);st.classList.add('on');
-    if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)fs.hidden=false;
-    full();
-  });
-  fs.addEventListener('click',full);
+  var go=document.getElementById('go');
+  go.addEventListener('click',function(){location.href=GAME_URL;});
 })();
 </script>
 <script type="module">import {mountMap} from '/assets/map/map.js?v=5';mountMap(document.getElementById('bg'),{hud:false});</script>
